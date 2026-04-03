@@ -1,0 +1,92 @@
+/* Reset + yêu cầu box-sizing */
+* {
+    box-sizing: border-box;
+  }
+  
+  /* Mobile-first */
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+  }
+  
+  header, footer {
+    background-color: #333333;
+    color: #ffffff;
+    text-align: center;
+    padding: 15px;
+  }
+  
+  /* Grid mobile: 1 cột */
+  .grid-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+  }
+  
+  .card {
+    border: 2px solid #cccccc;
+    padding: 10px;
+    background-color: #f9f9f9;
+  }
+  
+  .card img {
+    width: 100%;
+    display: block;
+  }
+  
+  /* 📱 Tablet >= 772px */
+  @media (min-width: 772px) {
+  
+    .grid-container {
+      grid-template-columns: 1fr 1fr;
+    }
+  
+    .card img {
+      border-radius: 50%;
+    }
+  
+    .card:last-child {
+      grid-column: span 2;
+    }
+  }
+  
+  /* 💻 Desktop >= 992px */
+  @media (min-width: 992px) {
+  
+    .card img {
+      border-radius: 0;
+    }
+  
+    .card:nth-child(3n) {
+      grid-column: span 2;
+    }
+  }
+  
+  /* 🧠 Reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  
+  /* 🌙 Dark mode */
+  @media (prefers-color-scheme: dark) {
+  
+    body {
+      background-color: #121212;
+      color: #eeeeee;
+    }
+  
+    .card {
+      background-color: #1e1e1e;
+      color: #ffeb3b;
+      border: 2px solid #000000;
+    }
+  
+    header, footer {
+      background-color: #000000;
+    }
+  }
